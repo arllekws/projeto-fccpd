@@ -1,0 +1,18 @@
+services:
+  # Microsserviço A
+  users:
+    build: ./users-service
+    container_name: svc-users
+    expose:
+      - "8001" # Acessível apenas dentro da rede Docker
+
+  # Microsserviço B
+  portal:
+    build: ./portal-app
+    container_name: svc-portal
+    ports:
+      - "8080:8002" # Vamos acessar este pelo navegador
+    depends_on:
+      - users
+    environment:
+      - API_URL=http://svc-users:8001 # Variável para configurar a conexão
