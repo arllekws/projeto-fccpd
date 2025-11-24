@@ -1,0 +1,20 @@
+services: # Removi o "version" pois é obsoleto
+  server:
+    build: ./server
+    container_name: servidor-node # Nome para o DNS
+    ports:
+      - "8080:8080" # Opcional: pra você testar no navegador do seu PC
+    networks:
+      - rede-desafio
+
+  client:
+    build: ./client
+    container_name: cliente-node
+    depends_on:
+      - server # Avisa ao Docker para tentar iniciar o server primeiro
+    networks:
+      - rede-desafio
+
+networks:
+  rede-desafio:
+    driver: bridge

@@ -1,0 +1,15 @@
+services:
+  writer:
+    build: ./writer
+    volumes:
+      - volume-persistente:/dados # Mapeia o volume para a pasta interna
+
+  reader:
+    build: ./reader
+    volumes:
+      - volume-persistente:/dados # O mesmo volume!
+    depends_on:
+      - writer
+
+volumes:
+  volume-persistente: # Cria o volume gerenciado pelo Docker
