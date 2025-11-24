@@ -1,0 +1,27 @@
+services:
+  # Microsserviço 1 (Escondido)
+  users:
+    build: ./users
+    container_name: svc-users
+    expose:
+      - "3001"
+
+  # Microsserviço 2 (Escondido)
+  orders:
+    build: ./orders
+    container_name: svc-orders
+    expose:
+      - "3002"
+
+  # O Porteiro (Acessível)
+  gateway:
+    build: ./gateway
+    container_name: api-gateway
+    ports:
+      - "3000:3000" # Porta de entrada única
+    depends_on:
+      - users
+      - orders
+    environment:
+      - USERS_URL=http://svc-users:3001
+      - ORDERS_URL=http://svc-orders:3002
