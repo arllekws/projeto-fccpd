@@ -1,0 +1,30 @@
+services:
+  # Serviço 1: Banco de Dados
+  meu-banco:
+    build: ./database
+    container_name: servico-db
+    expose:
+      - "4000" # Apenas expõe para a rede interna, não para fora
+
+  # Serviço 2: Cache
+  meu-cache:
+    build: ./cache
+    container_name: servico-cache
+    expose:
+      - "5000"
+
+  # Serviço 3: Aplicação Web
+  minha-app:
+    build: ./app
+    container_name: orquestrador-web
+    ports:
+      - "3000:3000" # Este é o único acessível pelo seu navegador
+    depends_on:
+      - meu-banco
+      - meu-cache
+    environment:
+      # AQUI ESTÁ A MÁGICA DAS VARIÁVEIS DE AMBIENTE
+      - DB_URL=http://meu-banco:4000
+      - CACHE_URL=http://meu-cache:5000
+
+# Rede interna automática (implícita no Compose)
